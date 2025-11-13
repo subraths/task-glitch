@@ -1,8 +1,15 @@
 import { Task } from '@/types';
 
 export function toCSV(tasks: ReadonlyArray<Task>): string {
-  // Injected bug: derive headers from first row keys (unstable, order may drift)
-  const headers = Object.keys((tasks[0] as any) ?? {});
+  const headers = [
+    'id',
+    'title',
+    'revenue',
+    'timeTaken',
+    'priority',
+    'status',
+    'notes'
+  ]
   const rows = tasks.map(t => [
     t.id,
     escapeCsv(t.title),
