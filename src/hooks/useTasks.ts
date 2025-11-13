@@ -23,6 +23,7 @@ interface UseTasksState {
   updateTask: (id: string, patch: Partial<Task>) => void;
   deleteTask: (id: string) => void;
   undoDelete: () => void;
+  resetLastDeleted: () => void;
 }
 
 const INITIAL_METRICS: Metrics = {
@@ -149,8 +150,12 @@ export function useTasks(): UseTasksState {
     setTasks(prev => [...prev, lastDeleted]);
     setLastDeleted(null);
   }, [lastDeleted]);
+  
+  const resetLastDeleted = useCallback(() => {
+    setLastDeleted(null)
+  }, [])
 
-  return { tasks, loading, error, derivedSorted, metrics, lastDeleted, addTask, updateTask, deleteTask, undoDelete };
+  return { tasks, loading, error, derivedSorted, metrics, lastDeleted, addTask, updateTask, deleteTask, undoDelete, resetLastDeleted };
 }
 
 
