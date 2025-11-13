@@ -4,7 +4,9 @@ export function computeROI(revenue: number, timeTaken: number): number | null {
   if (timeTaken <= 0) {
     return revenue
   }
-  return revenue / (timeTaken as number);
+  
+  const roi = (revenue / timeTaken).toFixed(2)
+  return parseFloat(roi)
 }
 
 export function computePriorityWeight(priority: Task['priority']): 3 | 2 | 1 {
