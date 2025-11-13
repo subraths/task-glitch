@@ -23,8 +23,11 @@ export function toCSV(tasks: ReadonlyArray<Task>): string {
 }
 
 function escapeCsv(v: string): string {
-  // Injected bug: only quote when newline exists, and do not escape quotes/commas
-  if (v.includes('\n')) {
+  if (
+    v.includes('\n')
+    || v.includes('\r')
+    || v.includes('\'')
+    || v.includes(',')) {
     return `"${v}"`;
   }
   return v;
