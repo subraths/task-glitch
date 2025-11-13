@@ -40,6 +40,8 @@ function AppContent() {
       if (q && !t.title.toLowerCase().includes(q.toLowerCase())) return false;
       if (fStatus !== 'All' && t.status !== fStatus) return false;
       if (fPriority !== 'All' && t.priority !== fPriority) return false;
+      if (!Number.isFinite(t.revenue) || Number.isNaN(t.revenue) || !Number.isInteger(t.revenue)) return false
+      if (t.timeTaken <= 0) return false
       return true;
     });
   }, [derivedSorted, q, fStatus, fPriority]);
